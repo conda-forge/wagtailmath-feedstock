@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtailmath
+  version: "1.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtailmath/wagtailmath-${{ version }}.tar.gz
+  sha256: 9321f369e9161067983ed19df3e0ae045a0a7772f223a0663b07aa1a0b16d212
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core >=3.2,<4
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - django >=5.2
+    - wagtail >=7.0
+
+tests:
+  - python:
+      imports:
+        - wagtailmath
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Wagtail StreamField block for rendering mathematical equations
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/JamesRamm/wagtailmath
+
+extra:
+  recipe-maintainers:
+    - rxm7706
